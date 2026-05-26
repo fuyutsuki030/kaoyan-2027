@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027考研一站通 - 资料导航</title>
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --card: #1a1a2e;
+    --accent: #6c5ce7;
+    --accent2: #a29bfe;
+    --text: #e0e0e0;
+    --muted: #888;
+    --border: #2a2a3e;
+    --red: #e74c3c;
+    --green: #2ecc71;
+    --orange: #f39c12;
+    --blue: #4a90d9;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 80px 20px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1040 40%, #0f0f1a 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(108,92,231,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(162,155,254,0.05) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-2%, 2%); }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #a29bfe, #6c5ce7, #fd79a8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .countdown-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-width: 90px;
+    text-align: center;
+  }
+  .countdown-item .num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+  }
+  .countdown-item .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .exam-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Section */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-desc {
+    color: var(--muted);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+  }
+
+  /* Subject cards */
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .subject-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .subject-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .subject-card .icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  .subject-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .subject-card .card-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+  }
+  .resource-list { list-style: none; }
+  .resource-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .resource-list li:last-child { border-bottom: none; }
+  .resource-list a {
+    color: var(--accent2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .resource-list a:hover { color: #fff; }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .tag-free { background: rgba(46,204,113,0.15); color: var(--green); }
+  .tag-hot { background: rgba(231,76,60,0.15); color: var(--red); }
+  .tag-rec { background: rgba(74,144,217,0.15); color: var(--blue); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline-item .phase {
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 2px;
+  }
+  .timeline-item .phase-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* Tools */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .tool-card .tool-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tool-card .tool-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .tool-card a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 50px 16px 40px; }
+    .countdown-item { min-width: 65px; padding: 14px 16px; }
+    .countdown-item .num { font-size: 1.8rem; }
+    .section { padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>2027 考研一站通</h1>
+    <p class="subtitle">最全资料导航 · 持续更新 · 一站配齐</p>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item"><div class="num" id="cd-days">--</div><div class="label">天</div></div>
+      <div class="countdown-item"><div class="num" id="cd-hours">--</div><div class="label">时</div></div>
+      <div class="countdown-item"><div class="num" id="cd-mins">--</div><div class="label">分</div></div>
+      <div class="countdown-item"><div class="num" id="cd-secs">--</div><div class="label">秒</div></div>
+    </div>
+    <p class="exam-date">距离 2027 考研初试（预计 2026 年 12 月 26 日）</p>
+  </div>
+</section>
+
+<!-- 公共课资料 -->
+<section class="section">
+  <h2 class="section-title">📚 公共课资料</h2>
+  <p class="section-desc">政治 · 英语 · 数学 —— 全网优质免费资源一站整理</p>
+
+  <div class="subject-grid">
+
+    <!-- 政治 -->
+    <div class="subject-card">
+      <div class="icon">🇨🇳</div>
+      <h3>政治</h3>
+      <p class="card-desc">选择题靠刷题，大题靠背诵，11月前搞定选择</p>
+      <ul class="resource-list">
+        <li><a href="https://space.bilibili.com/354661482" target="_blank">徐涛强化班</a> <span class="tag tag-hot">必看</span></li>
+        <li><a href="https://space.bilibili.com/387085614" target="_blank">腿姐技巧班</a> <span class="tag tag-rec">推荐</span></li>
+        <li>肖秀荣 1000 题 <span class="tag tag-free">PDF</span></li>
+        <li>肖四肖八（12月冲刺）<span class="tag tag-hot">押题</span></li>
+        <li><a href="https://www.bilibili.com/video/BV1oN4y1U7VJ" target="_blank">空卡速成课</a> <span class="tag tag-free">免费</span></li>
+        <li>苍盾考研政治刷题小程序</li>
+      </ul>
+    </div>
+
+    <!-- 英语 -->
+    <div class="subject-card">
+      <div class="icon">🇬🇧</div>
+      <h3>英语</h3>
+      <p class="card-desc">单词是根基，阅读定胜负，作文靠模板</p>
+      <ul class="resource-list">
+        <li><a href="https://www.bilibili.com/video/BV1uZ4y1d7Tx" target="_blank">唐迟阅读的逻辑</a> <span class="tag tag-hot">必看</span></li>
+        <li>朱伟恋练有词 7000 词</li>
+        <li><a href="https://www.bilibili.com/video/BV1xt4y1z7qp" target="_blank">王江涛作文模板</a> <span class="tag tag-rec">推荐</span></li>
+        <li>考研真相 / 黄皮书真题</li>
+        <li>墨墨背单词 App</li>
+        <li>田静每日一句（语法）</li>
+      </ul>
+    </div>
+
+    <!-- 数学 -->
+    <div class="subject-card">
+      <div class="icon">📐</div>
+      <h3>数学</h3>
+      <p class="card-desc">得数学者得考研，基础和计算能力是第一位的</p>
+      <ul class="resource-list">
+        <li><a href="https://space.bilibili.com/504353608" target="_blank">张宇基础30讲</a> <span class="tag tag-hot">入门</span></li>
+        <li><a href="https://space.bilibili.com/457939583" target="_blank">武忠祥每日一题</a> <span class="tag tag-rec">推荐</span></li>
+        <li><a href="https://space.bilibili.com/381301479" target="_blank">汤家凤基础班</a> <span class="tag tag-free">免费</span></li>
+        <li>李永乐线代讲义</li>
+        <li>660 题 / 880 题 / 1000 题</li>
+        <li>合工大超越卷（模拟）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 复习时间线 -->
+<section class="section" style="background: rgba(108,92,231,0.03); max-width: 100%; padding: 60px 20px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <h2 class="section-title">📅 复习时间线</h2>
+    <p class="section-desc">2027 考研全程规划，按这个节奏走不会错</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="phase">📌 现在 — 6月：基础阶段</div>
+        <div class="phase-desc">英语背单词 + 长难句，数学过一遍教材 + 基础班视频，政治可以暂缓</div>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">📌 7月 — 8月：强化阶段</div>
+        <div class="phase-desc">暑假黄金期。数学进入刷题模式，英语开始做真题阅读，政治开始看徐涛强化班 + 刷 1000 题</div>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">📌 9月 — 10月：真题阶段</div>
+        <div class="phase-desc">各科进入真题演练，掐时间模拟，英语作文开始准备模板，政治二刷 1000 题</div>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">📌 11月：冲刺阶段</div>
+        <div class="phase-desc">政治主攻肖八选择题 + 腿姐背诵手册，数学刷模拟卷，英语保持手感</div>
+      </div>
+      <div class="timeline-item">
+        <div class="phase">📌 12月 — 考前：背诵阶段</div>
+        <div class="phase-desc">政治狂背肖四大题，英语作文模板反复默写，数学回归基础 + 错题回顾</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 实用工具 -->
+<section class="section">
+  <h2 class="section-title">🛠 实用工具推荐</h2>
+  <p class="section-desc">这些工具能帮你效率翻倍</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-name">📖 墨墨背单词</div>
+      <div class="tool-desc">艾宾浩斯记忆曲线，考研词库</div>
+      <a href="https://www.maimemo.com" target="_blank">官网 →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">📝 Notion</div>
+      <div class="tool-desc">做复习计划 + 错题本，学生免费</div>
+      <a href="https://www.notion.so" target="_blank">官网 →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">📋 苍盾考研</div>
+      <div class="tool-desc">政治选择题刷题小程序</div>
+      <a href="https://www.cangdun.com" target="_blank">官网 →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">🎥 Bilibili</div>
+      <div class="tool-desc">大量免费考研课程，搜老师名字</div>
+      <a href="https://www.bilibili.com" target="_blank">官网 →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">🌐 中国考研网</div>
+      <div class="tool-desc">院校信息、报录比、分数线查询</div>
+      <a href="https://www.chinakaoyan.com" target="_blank">官网 →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">📱 番茄ToDo</div>
+      <div class="tool-desc">强制锁机、学习计时、专注统计</div>
+    </div>
+  </div>
+</section>
+
+<!-- 避坑指南 -->
+<section class="section" style="background: rgba(231,76,60,0.03); max-width: 100%; padding: 60px 20px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <h2 class="section-title">⚠️ 避坑指南</h2>
+    <p class="section-desc">考研路上容易踩的坑，提前知道少走弯路</p>
+    <div class="subject-grid">
+      <div class="subject-card" style="border-left: 3px solid var(--red);">
+        <h3>❌ 别买太多资料</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">一本全书 + 一本习题集足矣，资料多了只会焦虑，每科 3 本以内</p>
+      </div>
+      <div class="subject-card" style="border-left: 3px solid var(--orange);">
+        <h3>❌ 别看太多视频</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">视频是被动输入，做题才是主动输出。视频时间不超过总复习时间的 30%</p>
+      </div>
+      <div class="subject-card" style="border-left: 3px solid var(--blue);">
+        <h3>❌ 别比进度</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">每个人的基础和目标院校不同，按自己的节奏来，别人刷三遍不代表你也要</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2027 考研一站通 · 资料持续更新中 · 祝你上岸 🎓</p>
+</footer>
+
+<script>
+function updateCountdown() {
+  const examDate = new Date('2026-12-26T08:30:00+08:00');
+  const now = new Date();
+  const diff = examDate - now;
+
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
+      document.getElementById(id).textContent = '00';
+    });
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
